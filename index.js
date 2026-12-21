@@ -65,7 +65,7 @@ app.post("/webhook/tradingview", async (req, res) => {
     // The email content from ProxiedMail is typically in the 'text' property of the request body.
     const emailBody = req.body.payload;
 
-    if (!emailBody || !emailBody.Subject.includes("Alert")) {
+    if (!emailBody || !emailBody.Subject?.includes("Alert")) {
       console.error('❌ No "Alert" property found in the webhook payload.');
       // Respond to ProxiedMail that there was an issue.
       return res.status(400).send("Bad Request: Missing email body.");
