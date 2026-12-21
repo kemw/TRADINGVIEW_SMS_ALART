@@ -86,7 +86,8 @@ app.post("/webhook/tradingview", async (req, res) => {
     // Send Sms
     await sendSMS(SMS_RECIPIENT, { symbol, price });
 
-    res.sendStatus(200).send("OK");;
+    res.status(200).send("OK");
+
   } catch (err) {
     console.error("Webhook error:", err.message);
     res.sendStatus(500);
