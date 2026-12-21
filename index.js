@@ -27,6 +27,9 @@ if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
 const app = express();
 // Use Express's built-in JSON parser to handle webhook data
 app.use(express.json());
+app.get("/ping", (req, res) => {
+    res.status(200).send("OK");
+});
 
 // Initialize the Telegram Bot.
 // We set polling to false because we are using webhooks to trigger actions, not listening for incoming Telegram messages.
